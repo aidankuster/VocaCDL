@@ -9,14 +9,19 @@
 </head>
 <body>
     <h1>Welcome to VocaCDL</h1>
-    <h4>The Vocaloid CD Locator</h4>
+    <h4><em>T h e &nbsp; V o c a l o i d &nbsp; C D &nbsp; L o c a t o r &nbsp; ♫ ♪ ♫</em></h4>
     <p>Search online listings for vocaloid albums from multiple websites in parallel.</p>
     <div>
         <input type="search" id="album-search-bar" placeholder="Enter album name here..." required/>
         <button type="button" id="album-search-btn">Search</button>
+        <p></p>
     </div>
-    <div>
+    <div class="album-container">
         <image src="" id="albumImage"></image>
+        <div>
+            <h2 id="albumName"></h2>
+            <h3 id="albumArtist"></h3>
+        </div>
     </div>
 </body>
 </html>
