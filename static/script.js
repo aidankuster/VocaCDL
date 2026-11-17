@@ -5,16 +5,20 @@ const searchBar = document.getElementById('album-search-bar');
 const albumName = document.getElementById('albumName');
 const albumArtist = document.getElementById('albumArtist');*/
 const resultsText = document.getElementById('resultsText');
-const selectBtn = document.getElementById('album-select-btn');
+const container = document.getElementById('album-container');
+const template = document.getElementById('album-template');
+
+let selectedAlbum = null;
 
 searchBtn.addEventListener('click', vocaDB_searchAlbum);
+container.addEventListener('click', sendToAPI);
 
 async function vocaDB_searchAlbum() {
     try {
         searchBtn.disabled = true;
 
         const userString = searchBar.value.trim();
-        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=3&nameMatchMode=Auto&fields=MainPicture`);
+        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=1&nameMatchMode=Auto&fields=MainPicture`);
 
         if(!response.ok) {
             throw new Error("Failed to fetch album resource.");
@@ -47,9 +51,9 @@ async function vocaDB_searchAlbum() {
 }
 
 async function loadAlbumCards(data) {
-    const container = document.getElementById('album-container');
-    const template = document.getElementById('album-template');
     container.innerHTML = "";
+
+    resultsText.textContent = `Found ${data.items.length} results.`;
 
     for(let i = 0; i < data.items.length; i++) {
         const clone = template.content.cloneNode(true);
@@ -58,12 +62,28 @@ async function loadAlbumCards(data) {
         clone.querySelector("img").src = data.items[i].mainPicture.urlSmallThumb
         clone.querySelector("h2").textContent = data.items[i].defaultName;
         clone.querySelector("h3").textContent = data.items[i].artistString;
+        
+        const btn = clone.querySelector("button");
+        btn.dataset.albumTitle = data.items[i].defaultName;
+        btn.dataset.albumArtist = data.items[i].artistString;
 
         container.appendChild(clone);
     }
 
     await sleep(1000);
     searchBtn.disabled = false;
+}
+
+async function sendToAPI(event) {
+    try {
+        const clickedBtn = event.target.closest(".album-card");
+        if(!clickedBtn) return;
+
+        alert("Title: " + clickedBtn.dataset.albumTitle + "\nArtist: " + clickedBtn.dataset.albumArtist);
+    } 
+    catch (error) {
+        console.error(error)
+    }
 }
 
 function sleep(ms) {
