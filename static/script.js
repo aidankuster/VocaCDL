@@ -86,9 +86,8 @@ async function sendToAPI(event) {
         });
 
         const result = await response.json();
-        //console.log(result);
-        //console.log("Type: ", typeof result, "Keys: ", Object.keys(result));
-        alert(`Artist: ${result.artist} - Title: ${result.title}`);
+        
+        console.log(result)
 
     } 
     catch (error) {

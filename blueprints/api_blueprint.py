@@ -1,4 +1,5 @@
 from flask import Blueprint, request, render_template, jsonify
+from mercapi import Mercapi
 
 api_view = Blueprint("api", __name__)
 
@@ -7,8 +8,39 @@ def api():
     return "Welcome to API backend"
 
 @api_view.route('/api/process', methods=['POST'])
-def process_data():
+async def process_data():
     data = request.get_json()
     album_title = data.get('title')
     album_artist = data.get('artist')
-    return jsonify({'title': album_title, 'artist': album_artist})
+    search_term = album_artist + " " + album_title
+    print(search_term)
+
+    all_listings = []
+
+    mercari_items = await fetch_mercari(search_term)
+    for item in mercari_items:
+        all_listings.append({
+            "source": "Mercari",
+            "title": item.name,
+            "price": item.price,
+            "image": item.thumbnails[0] if item.thumbnails else "../static/itemPlaceholder.png",
+            "url": f"https://mercari.com{item.id_}"
+        })
+
+    return jsonify(all_listings)
+
+async def fetch_mercari(search_term):
+    try:
+        m = Mercapi()
+        search_results = await m.search(search_term)
+
+        listings = []
+        
+        print(f'Found {search_results.meta.num_found} results')
+        for i in range(3): # for now lets just return the first 3 results
+            listings.append(search_results.items[i])
+
+        return listings
+    except:
+        print("Error occurred in Mercari API.")
+    
