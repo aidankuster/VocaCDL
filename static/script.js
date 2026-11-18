@@ -1,17 +1,18 @@
 // .html document elements
 const searchBtn = document.getElementById('album-search-btn');
 const searchBar = document.getElementById('album-search-bar');
-/*const albumImage = document.getElementById('albumImage');
-const albumName = document.getElementById('albumName');
-const albumArtist = document.getElementById('albumArtist');*/
 const resultsText = document.getElementById('resultsText');
-const container = document.getElementById('album-container');
-const template = document.getElementById('album-template');
 
-let selectedAlbum = null;
+const albumContainer = document.getElementById('album-container');
+const albumTemplate = document.getElementById('album-template');
+
+const listingContainer = document.getElementById('listing-container');
+const listingTemplate = document.getElementById('listing-template');
+
+// let selectedAlbum = null;
 
 searchBtn.addEventListener('click', vocaDB_searchAlbum);
-container.addEventListener('click', sendToAPI);
+albumContainer.addEventListener('click', retrieveFromAPI);
 
 async function vocaDB_searchAlbum() {
     try {
@@ -28,22 +29,7 @@ async function vocaDB_searchAlbum() {
         console.log(data);
 
         loadAlbumCards(data);
-
-        /*const img = data.items[0].mainPicture.urlSmallThumb;
-        albumImage.src = img;
-        albumImage.style.display = "block";
-
-        const alb_name = data.items[0].defaultName;
-        albumName.textContent = alb_name;
-
-        const art_name = data.items[0].artistString;
-        albumArtist.textContent = art_name;
-
-        selectBtn.hidden = false;
-
-        await sleep(1000);
-        searchBtn.disabled = false;*/
-        
+    
     }
     catch(error) {
         console.error(error);
@@ -51,15 +37,15 @@ async function vocaDB_searchAlbum() {
 }
 
 async function loadAlbumCards(data) {
-    container.innerHTML = "";
+    albumContainer.innerHTML = "";
 
     resultsText.textContent = `Found ${data.items.length} results.`;
 
     for(let i = 0; i < data.items.length; i++) {
-        const clone = template.content.cloneNode(true);
+        const clone = albumTemplate.content.cloneNode(true);
 
         clone.querySelector("button").hidden = false;
-        clone.querySelector("img").src = data.items[i].mainPicture.urlSmallThumb
+        clone.querySelector("img").src = data.items[i].mainPicture.urlSmallThumb;
         clone.querySelector("h2").textContent = data.items[i].defaultName;
         clone.querySelector("h3").textContent = data.items[i].artistString;
         
@@ -67,17 +53,19 @@ async function loadAlbumCards(data) {
         btn.dataset.albumTitle = data.items[i].defaultName;
         btn.dataset.albumArtist = data.items[i].artistString;
 
-        container.appendChild(clone);
+        albumContainer.appendChild(clone);
     }
 
     await sleep(1000);
     searchBtn.disabled = false;
 }
 
-async function sendToAPI(event) {
+async function retrieveFromAPI(event) {
     try {
         const clickedBtn = event.target.closest(".album-card");
         if(!clickedBtn) return;
+
+        albumContainer.replaceChildren();
 
         const response = await fetch('/api/process', {
             method: 'POST',
@@ -86,12 +74,28 @@ async function sendToAPI(event) {
         });
 
         const result = await response.json();
-        
-        console.log(result)
+        loadListingCards(result);
 
     } 
     catch (error) {
         console.error(error)
+    }
+}
+
+function loadListingCards(result) {
+    listingContainer.innerHTML = "";
+
+    for(let i = 0; i < result.length; i++) {
+
+        const clone = listingTemplate.content.cloneNode(true);
+
+        clone.querySelector("a").href = result[i].url;
+        clone.querySelector("button").hidden = false;
+        clone.querySelector("img").src = result[i].image;
+        clone.querySelector("h2").textContent = result[i].title;
+        clone.querySelector("h3").textContent = result[i].price;
+
+        listingContainer.appendChild(clone);
     }
 }
 

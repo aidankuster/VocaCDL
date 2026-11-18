@@ -24,7 +24,7 @@ async def process_data():
             "title": item.name,
             "price": item.price,
             "image": item.thumbnails[0] if item.thumbnails else "../static/itemPlaceholder.png",
-            "url": f"https://mercari.com{item.id_}"
+            "url": f"https://jp.mercari.com/item/{item.id_}"
         })
 
     return jsonify(all_listings)
