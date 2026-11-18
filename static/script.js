@@ -79,7 +79,17 @@ async function sendToAPI(event) {
         const clickedBtn = event.target.closest(".album-card");
         if(!clickedBtn) return;
 
-        alert("Title: " + clickedBtn.dataset.albumTitle + "\nArtist: " + clickedBtn.dataset.albumArtist);
+        const response = await fetch('/api/process', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: clickedBtn.dataset.albumTitle, artist: clickedBtn.dataset.albumArtist })
+        });
+
+        const result = await response.json();
+        //console.log(result);
+        //console.log("Type: ", typeof result, "Keys: ", Object.keys(result));
+        alert(`Artist: ${result.artist} - Title: ${result.title}`);
+
     } 
     catch (error) {
         console.error(error)
