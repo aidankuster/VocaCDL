@@ -19,6 +19,8 @@ h4 {
 }
 
 .album-container img, .listing-container img {
+    width: 150px;
+    height: 150px;
     grid-column: 1;
     grid-row: 1/3;
 }

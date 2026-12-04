@@ -19,7 +19,7 @@ async function vocaDB_searchAlbum() {
         searchBtn.disabled = true;
 
         const userString = searchBar.value.trim();
-        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=1&nameMatchMode=Auto&fields=MainPicture`);
+        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=3&nameMatchMode=Auto&fields=MainPicture`);
 
         if(!response.ok) {
             throw new Error("Failed to fetch album resource.");
@@ -45,7 +45,7 @@ async function loadAlbumCards(data) {
         const clone = albumTemplate.content.cloneNode(true);
 
         clone.querySelector("button").hidden = false;
-        clone.querySelector("img").src = data.items[i].mainPicture.urlSmallThumb;
+        clone.querySelector("img").src = data?.items[i]?.mainPicture?.urlSmallThumb ?? "/static/albumPlaceholder.jpg";
         clone.querySelector("h2").textContent = data.items[i].defaultName;
         clone.querySelector("h3").textContent = data.items[i].artistString;
         

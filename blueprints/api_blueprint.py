@@ -17,13 +17,13 @@ async def process_data():
 
     all_listings = []
 
-    mercari_items = await fetch_mercari(search_term)
+    mercari_items = await fetch_mercari(search_term) or []
     for item in mercari_items:
         all_listings.append({
             "source": "Mercari",
             "title": item.name,
-            "price": item.price,
-            "image": item.thumbnails[0] if item.thumbnails else "../static/itemPlaceholder.png",
+            "price": f"¥{item.price}",
+            "image": item.thumbnails[0] if item.thumbnails else "../static/albumPlaceholder.jpg",
             "url": f"https://jp.mercari.com/item/{item.id_}"
         })
 
