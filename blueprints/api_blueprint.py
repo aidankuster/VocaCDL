@@ -1,5 +1,6 @@
 from flask import Blueprint, request, render_template, jsonify
 from mercapi import Mercapi
+import sqlite3
 
 api_view = Blueprint("api", __name__)
 
@@ -10,10 +11,13 @@ def api():
 @api_view.route('/api/process', methods=['POST'])
 async def process_data():
     data = request.get_json()
+    album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')
     search_term = album_artist + " " + album_title
     print(search_term)
+
+    call_database(album_id, album_title, album_artist) 
 
     all_listings = []
 
@@ -43,4 +47,21 @@ async def fetch_mercari(search_term):
         return listings
     except:
         print("Error occurred in Mercari API.")
+
+
+def call_database(id, title, artist):
+    connection = sqlite3.connect('database.db')
+    cursor = connection.cursor()
+    cursor.execute('''CREATE TABLE IF NOT EXISTS searches (album_id TEXT PRIMARY_KEY, album_name TEXT, artist TEXT)''')
+    connection.commit()
+
+    search_query = '''
+        INSERT INTO searches (album_id, album_name, artist)
+        VALUES (?, ?, ?)
+    '''
+
+    cursor.execute(search_query, (id, title, artist))
+    connection.commit();
+
+    connection.close()
     

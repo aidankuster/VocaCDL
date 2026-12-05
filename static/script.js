@@ -50,6 +50,7 @@ async function loadAlbumCards(data) {
         clone.querySelector("h3").textContent = data.items[i].artistString;
         
         const btn = clone.querySelector("button");
+        btn.dataset.albumId = data.items[i].id
         btn.dataset.albumTitle = data.items[i].defaultName;
         btn.dataset.albumArtist = data.items[i].artistString;
 
@@ -70,7 +71,7 @@ async function retrieveFromAPI(event) {
         const response = await fetch('/api/process', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title: clickedBtn.dataset.albumTitle, artist: clickedBtn.dataset.albumArtist })
+            body: JSON.stringify({ id: clickedBtn.dataset.albumId, title: clickedBtn.dataset.albumTitle, artist: clickedBtn.dataset.albumArtist })
         });
 
         const result = await response.json();
