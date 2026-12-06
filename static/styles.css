@@ -10,12 +10,29 @@ h4 {
     color: darkblue;
 }
 
+#siteTitle {
+    display: block;
+    color: darkblue;
+}
+
+#listingPrice {
+    display: inline-block;
+}
+
+#resultsText {
+    margin-bottom: -15px;
+}
+
 .album-container, .listing-container {
     display: flex;
     flex-shrink: 0;
     gap: 10px;
     flex-direction: row;
     align-items: flex-start;
+}
+
+.listing-container {
+    margin-top: -10px;
 }
 
 .album-container img, .listing-container img {

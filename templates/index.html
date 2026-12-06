@@ -16,11 +16,16 @@
         <button type="button" id="album-search-btn">Search</button>
         <p></p>
     </div>
+    
     <p id="resultsText"></p>
 
     <div id="album-container" class="album-container"> 
-        <!-- album cards will populate in here -->
+        <!-- VocaDB album cards will populate in here -->
     </div>
+
+    <template id="title-template"> 
+        <h2 id=siteTitle></h2>
+    </template>
 
     <template id="album-template">
         <button type="button" class="album-card" id="album-select-btn">
@@ -32,9 +37,11 @@
         </button>
     </template>
 
-    <div id="listing-container" class="listing-container"> 
+    <template id="listing-container-template">
+        <div id="listing-container" class="listing-container"> 
         <!-- shop listing cards will populate in here -->
-    </div>
+        </div>
+    </template>
 
     <template id="listing-template">
         <a href="" id="listingURL">
