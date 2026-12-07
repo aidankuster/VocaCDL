@@ -1,6 +1,5 @@
 from flask import request
 from mercapi import Mercapi
-import sqlite3
 
 async def process_mercari():
     data = request.get_json()
@@ -10,8 +9,6 @@ async def process_mercari():
 
     search_term = album_artist + " " + album_title
     print(search_term)
-
-    call_database(album_id, album_title, album_artist) 
 
     listings = []
 
@@ -44,7 +41,7 @@ async def fetch_mercari(search_term):
         print("Error occurred in Mercari API.")
 
 
-def call_database(id, title, artist):
+"""def call_database(id, title, artist):
     connection = sqlite3.connect('database.db')
     cursor = connection.cursor()
     cursor.execute('''CREATE TABLE IF NOT EXISTS searches (album_id TEXT PRIMARY_KEY, album_name TEXT, artist TEXT)''')
@@ -58,4 +55,4 @@ def call_database(id, title, artist):
     cursor.execute(search_query, (id, title, artist))
     connection.commit();
 
-    connection.close()
+    connection.close()"""
