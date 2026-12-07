@@ -1,3 +1,4 @@
+import traceback
 from flask import Blueprint, jsonify
 from clients.mercari_client import process_mercari
 from clients.ebay_client import process_ebay
@@ -12,10 +13,17 @@ def api():
 
 @api_view.route('/api/process', methods=['POST'])
 async def process_data():
-    mercari_data = await process_mercari()
-    ebay_data = await process_ebay()
-    surugaya_data = await process_surugaya()
+    try:
+        mercari_data = await process_mercari()
+        ebay_data = await process_ebay()
+        surugaya_data = await process_surugaya()
 
-    listings = jsonify(mercari_data + ebay_data + surugaya_data)
+        listings = jsonify(mercari_data + ebay_data + surugaya_data)
 
-    return listings
+        return listings
+    except Exception as e:
+        return jsonify({
+            "error_type": type(e).__name__,
+            "error_message": str(e),
+            "traceback": traceback.format.exc()
+        }), 500
