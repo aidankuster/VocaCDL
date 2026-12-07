@@ -1,5 +1,6 @@
+import asyncio
 import traceback
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 from clients.mercari_client import process_mercari
 from clients.ebay_client import process_ebay
 from clients.surugaya_client import process_surugaya
@@ -12,15 +13,20 @@ def api():
 
 
 @api_view.route('/api/process', methods=['POST'])
-async def process_data():
+def process_data():
     try:
-        mercari_data = await process_mercari()
-        ebay_data = await process_ebay()
-        surugaya_data = await process_surugaya()
+        data = request.get_json()
+        async def fetch_all():
+            return await asyncio.gather(
+                process_mercari(data),
+                process_ebay(data),
+                process_surugaya(data)
+            )
 
-        listings = jsonify(mercari_data + ebay_data + surugaya_data)
+        mercari_data, ebay_data, surugaya_data = asyncio.run(fetch_all())
 
-        return listings
+        return jsonify(mercari_data + ebay_data + surugaya_data)
+
     except Exception as e:
         return jsonify({
             "error_type": type(e).__name__,

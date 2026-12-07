@@ -75,10 +75,9 @@ class EbayBrowseClient:
 
 
 
-async def process_ebay():
+async def process_ebay(data):
     client = EbayBrowseClient()
 
-    data = request.get_json()
     album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')

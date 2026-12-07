@@ -3,8 +3,7 @@ from curl_cffi import requests
 from bs4 import BeautifulSoup
 from urllib.parse import quote
 
-async def process_surugaya():
-    data = request.get_json()
+async def process_surugaya(data):
     album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')

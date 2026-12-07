@@ -77,7 +77,13 @@ async function retrieveFromAPI(event) {
             body: JSON.stringify({ id: clickedBtn.dataset.albumId, title: clickedBtn.dataset.albumTitle, artist: clickedBtn.dataset.albumArtist })
         });
 
-        const result = await response.json();
+        const raw_result = await response.text();
+        if(!response.ok){
+            console.error("Server crashed. Status Code: ", response.status, "Body: ", raw_result);
+            return;
+        }
+
+        const result = JSON.parse(raw_result)
         console.log("THE RESULTS ARE: ", result);
         loadMercariCards(result);
 
