@@ -31,7 +31,9 @@ async def process_surugaya():
 
         price = product.find("div", class_="price-new")
         if price:
-            price = price.get_text(strip=True)
+            price =  ("¥" + price.get_text(strip=True)[:-3])
+        else:
+            price = "[OUT OF STOCK]"
 
         image = product.find_all("img")
         if image:

@@ -70,6 +70,10 @@ class EbayBrowseClient:
 
         return response.json()
 
+    def usd_to_yen(self, price):
+        return int(price * 160.33)
+
+
 
 async def process_ebay():
     client = EbayBrowseClient()
@@ -87,10 +91,12 @@ async def process_ebay():
     print("EBAY FOUND THIS MANY RESULTS: ", len(cds))
     
     for item in cds.get("itemSummaries", []):
+        yen = client.usd_to_yen(float(item['price']['value']))
+
         listings.append({
             "source": "eBay",
             "title": item['title'],
-            "price": item['price']['value'] + " " + item['price']['currency'],
+            "price": f"¥{yen}",
             "image": item['image']['imageUrl'],
             "url": item['itemWebUrl']
         })
