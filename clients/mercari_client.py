@@ -1,8 +1,7 @@
 from flask import request
 from mercapi import Mercapi
 
-async def process_mercari():
-    data = request.get_json()
+async def process_mercari(data):
     album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')
