@@ -31,6 +31,10 @@ h4 {
     align-items: flex-start;
 }
 
+.album-container {
+    margin-top: 15px;
+}
+
 .listing-container {
     margin-top: -10px;
 }

@@ -1,0 +1,53 @@
+from flask import request
+from curl_cffi import requests
+from bs4 import BeautifulSoup
+from urllib.parse import quote
+
+async def process_surugaya():
+    data = request.get_json()
+    album_id = data.get('id')
+    album_title = data.get('title')
+    album_artist = data.get('artist')
+
+    search_term = quote(album_artist + " " + album_title)
+    
+    response = requests.get(
+        f"https://suruga-ya.com/en/products?keyword={search_term}",
+        impersonate="firefox",
+        timeout=15
+    )
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    products = soup.find(id='products')
+
+    listings = []
+
+    for product in products.find_all(recursive=False)[:-1][:3]:
+        name = product.find_all("h3")
+        if name:
+            name = name[0].get_text()
+            name = name[1:-2]
+
+        price = product.find("div", class_="price-new")
+        if price:
+            price = price.get_text(strip=True)
+
+        image = product.find_all("img")
+        if image:
+            image = image[0]
+            image = image.get("src")
+
+        url = product.find("a", class_="")
+        if url:
+            url = "https://suruga-ya.com" + url.get("href")
+
+        listings.append({
+                "source": "suruga-ya.com",
+                "title": name,
+                "price": price,
+                "image": image,
+                "url": url
+            })
+
+    return listings

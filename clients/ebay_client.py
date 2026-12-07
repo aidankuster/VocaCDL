@@ -1,5 +1,5 @@
 import requests
-from flask import request, jsonify
+from flask import request
 import os, time
 from dotenv import load_dotenv
 
@@ -90,7 +90,7 @@ async def process_ebay():
         listings.append({
             "source": "eBay",
             "title": item['title'],
-            "price": item['price']['value'],
+            "price": item['price']['value'] + " " + item['price']['currency'],
             "image": item['image']['imageUrl'],
             "url": item['itemWebUrl']
         })

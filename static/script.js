@@ -67,6 +67,8 @@ async function retrieveFromAPI(event) {
         const clickedBtn = event.target.closest(".album-card");
         if(!clickedBtn) return;
 
+        resultsText.textContent = "Searching the web...";
+
         albumContainer.replaceChildren();
 
         const response = await fetch('/api/process', {
@@ -123,6 +125,31 @@ function loadEbayCards(result) {
 
     for(let i = 0; i < result.length; i++) {
         if(result[i].source === "eBay") {
+            const clone = listingTemplate.content.cloneNode(true);
+
+            clone.querySelector("a").href = result[i].url;
+            clone.querySelector("button").hidden = false;
+            clone.querySelector("img").src = result[i].image;
+            clone.querySelector("h2").textContent = result[i].title;
+            clone.querySelector("h3").textContent = result[i].price;
+
+            divContainer.appendChild(clone);
+        }
+    }
+    loadSurugayaCards(result);
+}
+
+function loadSurugayaCards(result) {
+    const containerClone = listingContainerTemplate.content.cloneNode(true);
+    const divContainer = containerClone.querySelector('.listing-container')
+    document.body.appendChild(containerClone);
+
+    const titleClone = titleTemplate.content.cloneNode(true);
+    titleClone.querySelector('h2').textContent = "suruga-ya.com"
+    divContainer.before(titleClone);
+
+    for(let i = 0; i < result.length; i++) {
+        if(result[i].source === "suruga-ya.com") {
             const clone = listingTemplate.content.cloneNode(true);
 
             clone.querySelector("a").href = result[i].url;
