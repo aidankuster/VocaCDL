@@ -10,6 +10,21 @@ h4 {
     color: darkblue;
 }
 
+#title-bar {
+    display: flex;
+    margin-bottom: -70px;
+}
+
+#logo {
+    width: 120px;
+    height: auto;
+    margin-left: 35px;
+}
+
+#album-search-bar {
+    width: 20%;
+}
+
 small {
     display: block;
     margin-top: -15px;
