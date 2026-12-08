@@ -10,7 +10,25 @@ h4 {
     color: darkblue;
 }
 
-#siteTitle {
+small {
+    display: block;
+    margin-top: -15px;
+}
+
+#vocaDB-results {
+    display: flex;
+    margin-bottom: -15px;
+}
+
+#vocaDB-title {
+    font-weight: bold;
+}
+
+#wrapper {
+    min-height: 100%;
+}
+
+#mercariTitle, #ebayTitle, #surugayaTitle {
     display: block;
     color: darkblue;
 }
@@ -25,6 +43,7 @@ h4 {
 
 .album-container, .listing-container {
     display: flex;
+    flex-wrap: wrap;
     flex-shrink: 0;
     gap: 10px;
     flex-direction: row;

@@ -1,6 +1,7 @@
 // .html document elements
 const searchBtn = document.getElementById('album-search-btn');
 const searchBar = document.getElementById('album-search-bar');
+const vocaDBTitle = document.getElementById('vocaDB-title');
 const resultsText = document.getElementById('resultsText');
 const titleTemplate = document.getElementById('title-template');
 
@@ -12,6 +13,16 @@ const listingTemplate = document.getElementById('listing-template');
 
 const listingContainerTemplate = document.getElementById('listing-container-template');
 
+const mercariContainer = document.getElementById('mercari-container');
+const ebayContainer = document.getElementById('ebay-container');
+const surugayaContainer = document.getElementById('surugaya-container');
+
+const mercariTitle = document.getElementById('mercariTitle');
+const ebayTitle = document.getElementById('ebayTitle');
+const surugayaTitle = document.getElementById('surugayaTitle');
+
+const temp_surugayaNotice = document.getElementById('surugayaNotice');
+
 searchBtn.addEventListener('click', vocaDB_searchAlbum);
 albumContainer.addEventListener('click', retrieveFromAPI);
 
@@ -20,7 +31,7 @@ async function vocaDB_searchAlbum() {
         searchBtn.disabled = true;
 
         const userString = searchBar.value.trim();
-        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=3&nameMatchMode=Auto&fields=MainPicture`);
+        const response = await fetch(`https://vocadb.net/api/albums?query=${encodeURIComponent(userString)}&maxResults=25&nameMatchMode=Auto&fields=MainPicture`);
 
         if(!response.ok) {
             throw new Error("Failed to fetch album resource.");
@@ -40,7 +51,8 @@ async function vocaDB_searchAlbum() {
 async function vocaDB_loadAlbumCards(data) {
     albumContainer.innerHTML = "";
 
-    resultsText.textContent = `VocaDB: Found ${data.items.length} results.`;
+    vocaDBTitle.textContent = `VocaDB`
+    resultsText.textContent = `: Found ${data.items.length} results.`;
 
     for(let i = 0; i < data.items.length; i++) {
         const clone = albumTemplate.content.cloneNode(true);
@@ -67,6 +79,7 @@ async function retrieveFromAPI(event) {
         const clickedBtn = event.target.closest(".album-card");
         if(!clickedBtn) return;
 
+        vocaDBTitle.textContent = "";
         resultsText.textContent = "Searching the web...";
 
         albumContainer.replaceChildren();
@@ -94,13 +107,10 @@ async function retrieveFromAPI(event) {
 }
 
 function loadMercariCards(result) {
-    const containerClone = listingContainerTemplate.content.cloneNode(true);
-    const divContainer = containerClone.querySelector('.listing-container');
-    document.body.appendChild(containerClone);
 
-    const titleClone = titleTemplate.content.cloneNode(true);
-    titleClone.querySelector('h2').textContent = "mercari.jp"
-    divContainer.before(titleClone);
+    mercariContainer.innerHTML = '';
+
+    mercariTitle.textContent = "mercari.jp";
 
     resultsText.textContent = `VocaCDL found ${result.length} active listings.`
 
@@ -114,20 +124,17 @@ function loadMercariCards(result) {
             clone.querySelector("h2").textContent = result[i].title;
             clone.querySelector("h3").textContent = result[i].price;
 
-            divContainer.appendChild(clone);
+            mercariContainer.appendChild(clone);
         }
     }
     loadEbayCards(result);
 }
 
 function loadEbayCards(result) {
-    const containerClone = listingContainerTemplate.content.cloneNode(true);
-    const divContainer = containerClone.querySelector('.listing-container')
-    document.body.appendChild(containerClone);
 
-    const titleClone = titleTemplate.content.cloneNode(true);
-    titleClone.querySelector('h2').textContent = "ebay.com"
-    divContainer.before(titleClone);
+    ebayContainer.innerHTML = '';
+    
+    ebayTitle.textContent = "ebay.com";
 
     for(let i = 0; i < result.length; i++) {
         if(result[i].source === "eBay") {
@@ -139,20 +146,18 @@ function loadEbayCards(result) {
             clone.querySelector("h2").textContent = result[i].title;
             clone.querySelector("h3").textContent = result[i].price;
 
-            divContainer.appendChild(clone);
+            ebayContainer.appendChild(clone);
         }
     }
     loadSurugayaCards(result);
 }
 
 function loadSurugayaCards(result) {
-    const containerClone = listingContainerTemplate.content.cloneNode(true);
-    const divContainer = containerClone.querySelector('.listing-container')
-    document.body.appendChild(containerClone);
 
-    const titleClone = titleTemplate.content.cloneNode(true);
-    titleClone.querySelector('h2').textContent = "suruga-ya.com"
-    divContainer.before(titleClone);
+    surugayaContainer.innerHTML = '';
+    
+    surugayaTitle.textContent = "surugaya.com";
+    temp_surugayaNotice.textContent = "[site currently down for maintenance as of Dec 7th, 2026]";
 
     for(let i = 0; i < result.length; i++) {
         if(result[i].source === "suruga-ya.com") {
@@ -164,7 +169,7 @@ function loadSurugayaCards(result) {
             clone.querySelector("h2").textContent = result[i].title;
             clone.querySelector("h3").textContent = result[i].price;
 
-            divContainer.appendChild(clone);
+            surugayaContainer.appendChild(clone);
         }
     }
 }

@@ -32,7 +32,7 @@ async def fetch_mercari(search_term):
         listings = []
         
         print(f'Found {search_results.meta.num_found} results')
-        for i in range(3): # for now lets just return the first 3 results
+        for i in range(15): # for now lets just return the first 15 results
             listings.append(search_results.items[i])
 
         return listings

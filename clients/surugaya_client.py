@@ -44,10 +44,14 @@ async def process_surugaya(data):
                 if image:
                     image = image[0]
                     image = image.get("src")
+                else:
+                    image = None
 
                 url = product.find("a", class_="")
                 if url:
                     url = "https://suruga-ya.com" + url.get("href")
+                else:
+                    url = ""
 
                 listings.append({
                         "source": "suruga-ya.com",

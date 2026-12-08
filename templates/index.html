@@ -10,18 +10,42 @@
 <body>
     <h1>Welcome to VocaCDL</h1>
     <h4><em>T h e &nbsp; V o c a l o i d &nbsp; C D &nbsp; L o c a t o r &nbsp; ♫ ♪ ♫</em></h4>
+    <small>M a d e &nbsp; b y &nbsp; A i d a n &nbsp; K u s t e r</small>
     <p>Search online listings for vocaloid albums from multiple websites in parallel.</p>
     <div>
         <input type="search" id="album-search-bar" placeholder="Enter album name here..." required/>
         <button type="button" id="album-search-btn">Search</button>
         <p></p>
     </div>
-    
-    <p id="resultsText"></p>
+    <div id="wrapper">
+        <div id="vocaDB-results">
+            <p id="vocaDB-title"></p>
+            <p id="resultsText"></p>
+        </div>
 
-    <div id="album-container" class="album-container"> 
-        <!-- VocaDB album cards will populate in here -->
+        <div id="album-container" class="album-container"> 
+            <!-- VocaDB album cards will populate in here -->
+        </div>
+
+        <h2 id=mercariTitle></h2>
+        <div id="mercari-container" class="listing-container"> 
+            <!-- mercari.jp listings will populate in here -->
+        </div>
+
+        <h2 id=ebayTitle></h2>
+        <div id="ebay-container" class="listing-container"> 
+            <!-- eBay listings will populate in here -->
+        </div>
+
+        <h2 id=surugayaTitle></h2>
+        <p id=surugayaNotice></p>
+        <div id="surugaya-container" class="listing-container"> 
+            <!-- surugaya.com listings will populate in here -->
+        </div>
     </div>
+
+
+    <!-- TEMPLATES -->
 
     <template id="title-template"> 
         <h2 id=siteTitle></h2>
@@ -44,7 +68,7 @@
     </template>
 
     <template id="listing-template">
-        <a href="" id="listingURL">
+        <a href="" target="_blank" rel="noreferrer" id="listingURL">
             <button type="button" class="listing-card" id="listing-select-btn">
                 <img src="" id="listingImage"></img>
                 <div>
