@@ -1,4 +1,9 @@
+body {
+    background-color: #EBFBFF;
+}
+
 h1 {
+    display: block;
     color: skyblue;
     margin-bottom: -17.5px;
     text-shadow: 
@@ -8,15 +13,20 @@ h1 {
 
 h4 {
     color: darkblue;
+    display: block;
+    line-height: 1;
+}
+
+img {
+    border-radius: 3px;
 }
 
 #title-bar {
     display: flex;
-    margin-bottom: -70px;
 }
 
 #logo {
-    width: 120px;
+    width: 125px;
     height: auto;
     margin-left: 35px;
 }
@@ -25,9 +35,19 @@ h4 {
     width: 20%;
 }
 
+button {
+    background-color: #f8fdff;
+    border: 1px solid rgb(139, 152, 159);
+    border-radius: 3px;
+}
+
+button:hover {
+    background-color: #f0f3f3;
+}
+
 small {
     display: block;
-    margin-top: -15px;
+    line-height: 0.01;
 }
 
 #vocaDB-results {
