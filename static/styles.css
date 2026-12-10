@@ -17,6 +17,28 @@ h4 {
     line-height: 1;
 }
 
+#logo {
+    width: 125px;
+    height: auto;
+    margin-left: 35px;
+}
+
+@media (max-width: 1000px) {
+    
+    h4 {
+        color: darkblue;
+        display: block;
+        line-height: 1;
+    }
+
+    #logo {
+        width: 165px;
+        height: auto;
+        margin-left: 35px;
+    }
+
+}
+
 img {
     border-radius: 3px;
 }
@@ -25,19 +47,13 @@ img {
     display: flex;
 }
 
-#logo {
-    width: 125px;
-    height: auto;
-    margin-left: 35px;
-}
-
 #album-search-bar {
-    width: 20%;
+    width: 300px;
 }
 
 button {
     background-color: #f8fdff;
-    border: 1px solid rgb(139, 152, 159);
+    border: 2px solid rgb(139, 152, 159);
     border-radius: 3px;
 }
 

@@ -156,7 +156,7 @@ function loadSurugayaCards(result) {
 
     surugayaContainer.innerHTML = '';
     
-    surugayaTitle.textContent = "surugaya.com";
+    surugayaTitle.textContent = "suruga-ya.com";
     temp_surugayaNotice.textContent = "[site currently down for maintenance as of Dec 7th, 2026]";
 
     for(let i = 0; i < result.length; i++) {
