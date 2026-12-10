@@ -23,6 +23,10 @@ h4 {
     margin-left: 35px;
 }
 
+.mobile-break{ 
+    display: none;
+}
+
 @media (max-width: 1000px) {
     
     h4 {
@@ -35,6 +39,10 @@ h4 {
         width: 165px;
         height: auto;
         margin-left: 35px;
+    }
+
+    .mobile-break {
+        display: inline;
     }
 
 }

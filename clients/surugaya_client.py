@@ -1,15 +1,13 @@
-from flask import request
-from curl_cffi import requests
 from curl_cffi.requests import AsyncSession
 from bs4 import BeautifulSoup
 from urllib.parse import quote
 
 async def process_surugaya(data):
-    album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')
 
     search_term = quote(album_artist + " " + album_title)
+    search_url = f"https://suruga-ya.com/en/products?keyword={search_term}"
 
     headers = {
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
@@ -19,7 +17,7 @@ async def process_surugaya(data):
 
     try:
         async with AsyncSession(impersonate="chrome") as session:
-            response = await session.get(url, headers=headers, timeout=15)
+            response = await session.get(search_url, headers=headers, timeout=15)
             response.raise_for_status()
     
 

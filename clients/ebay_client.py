@@ -1,5 +1,4 @@
 import requests
-from flask import request
 import os, time
 from dotenv import load_dotenv
 
@@ -25,7 +24,9 @@ class EbayBrowseClient:
             return self._access_token
 
         url = f"{self.base_url}/identity/v1/oauth2/token"
-        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        headers = {
+            "Content-Type": "application/x-www-form-urlencoded"
+        }
         data = {
             "grant_type": "client_credentials",
             "scope": "https://api.ebay.com/oauth/api_scope"
@@ -78,7 +79,6 @@ class EbayBrowseClient:
 async def process_ebay(data):
     client = EbayBrowseClient()
 
-    album_id = data.get('id')
     album_title = data.get('title')
     album_artist = data.get('artist')
 
@@ -87,7 +87,7 @@ async def process_ebay(data):
     listings = []
 
     cds = client.search_items(query=search_term, limit=15)
-    print("EBAY FOUND THIS MANY RESULTS: ", len(cds))
+    # print("# of eBay results: ", len(cds))
     
     for item in cds.get("itemSummaries", []):
         yen = client.usd_to_yen(float(item['price']['value']))

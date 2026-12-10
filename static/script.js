@@ -3,15 +3,11 @@ const searchBtn = document.getElementById('album-search-btn');
 const searchBar = document.getElementById('album-search-bar');
 const vocaDBTitle = document.getElementById('vocaDB-title');
 const resultsText = document.getElementById('resultsText');
-const titleTemplate = document.getElementById('title-template');
 
 const albumContainer = document.getElementById('album-container');
 const albumTemplate = document.getElementById('album-template');
 
-const listingContainer = document.getElementById('listing-container');
 const listingTemplate = document.getElementById('listing-template');
-
-const listingContainerTemplate = document.getElementById('listing-container-template');
 
 const mercariContainer = document.getElementById('mercari-container');
 const ebayContainer = document.getElementById('ebay-container');
@@ -38,7 +34,7 @@ async function vocaDB_searchAlbum() {
         }
 
         const data = await response.json();
-        console.log(data);
+        // console.log(data);
 
         vocaDB_loadAlbumCards(data);
     
@@ -97,7 +93,7 @@ async function retrieveFromAPI(event) {
         }
 
         const result = JSON.parse(raw_result)
-        console.log("THE RESULTS ARE: ", result);
+        // console.log("Results: ", result);
         loadMercariCards(result);
 
     } 

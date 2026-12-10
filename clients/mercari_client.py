@@ -1,13 +1,12 @@
-from flask import request
 from mercapi import Mercapi
 
 async def process_mercari(data):
-    album_id = data.get('id')
+
     album_title = data.get('title')
     album_artist = data.get('artist')
 
     search_term = album_artist + " " + album_title
-    print(search_term)
+    # print(search_term)
 
     listings = []
 
@@ -31,7 +30,7 @@ async def fetch_mercari(search_term):
 
         listings = []
         
-        print(f'Found {search_results.meta.num_found} results')
+        # print(f'Mercari: Found {search_results.meta.num_found} results')
         for i in range(15): # for now lets just return the first 15 results
             listings.append(search_results.items[i])
 

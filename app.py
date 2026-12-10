@@ -1,4 +1,3 @@
-import requests
 from flask import Flask
 from blueprints.main_blueprint import main_view
 from blueprints.api_blueprint import api_view
