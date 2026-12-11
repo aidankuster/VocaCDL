@@ -86,7 +86,7 @@ async def process_ebay(data):
 
     listings = []
 
-    cds = client.search_items(query=search_term, limit=15)
+    cds = client.search_items(query=search_term, limit=20)
     # print("# of eBay results: ", len(cds))
     
     for item in cds.get("itemSummaries", []):

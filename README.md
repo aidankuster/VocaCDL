@@ -20,10 +20,10 @@ VocaCDL is hosted live via Vercel, and can be accessed at the following link: ht
 ## Tech Stack
 [![Tech Stack](https://skillicons.dev/icons?i=py,flask,js,html,css)](https://skillicons.dev)
 
-Basic frontend trifecta of HTML, CSS, and Javascript. Backend server-side scripts and web routes are written with Python/Flask.
+Basic frontend trifecta of HTML, CSS, and JavaScript. Backend server-side scripts and web routes are written with Python/Flask.
 
 ## Special Thanks
-VocaCDL makes usage of the following open-source APIs and owes much of its functionality to these services listed below.
+VocaCDL makes usage of the following public APIs and owes much of its functionality to these services listed below.
 
 - VocaDB API: https://wiki.vocadb.net/docs/public-api
 - Mercapi: https://github.com/take-kun/mercapi

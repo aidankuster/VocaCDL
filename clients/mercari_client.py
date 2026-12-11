@@ -13,12 +13,18 @@ async def process_mercari(data):
     mercari_items = await fetch_mercari(search_term) or []
 
     for item in mercari_items:
+        # URLs differ depending on if item is sold by an individual vs a business
+        if len(item.id_) < 22:
+            base_url = "https://jp.mercari.com/item/"
+        else:
+            base_url = "https://jp.mercari.com/shops/product/"
+
         listings.append({
             "source": "Mercari",
             "title": item.name,
             "price": f"¥{item.price}",
             "image": item.thumbnails[0] if item.thumbnails else "../static/albumPlaceholder.jpg",
-            "url": f"https://jp.mercari.com/item/{item.id_}"
+            "url": f"{base_url}{item.id_}"
         })
 
     return listings
@@ -31,12 +37,12 @@ async def fetch_mercari(search_term):
         listings = []
         
         # print(f'Mercari: Found {search_results.meta.num_found} results')
-        for i in range(15): # for now lets just return the first 15 results
+        for i in range(20): # for now lets just return the first 20 results
             listings.append(search_results.items[i])
 
         return listings
-    except:
-        print("Error occurred in Mercari API.")
+    except Exception as e:
+        print(f"Error occurred in Mercari API: {e}")
 
 
 """def call_database(id, title, artist):

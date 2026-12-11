@@ -3,6 +3,7 @@ const searchBtn = document.getElementById('album-search-btn');
 const searchBar = document.getElementById('album-search-bar');
 const vocaDBTitle = document.getElementById('vocaDB-title');
 const resultsText = document.getElementById('resultsText');
+const noResults = document.getElementById('no-results');
 
 const albumContainer = document.getElementById('album-container');
 const albumTemplate = document.getElementById('album-template');
@@ -108,7 +109,12 @@ function loadMercariCards(result) {
 
     mercariTitle.textContent = "mercari.jp";
 
-    resultsText.textContent = `VocaCDL found ${result.length} active listings.`
+    resultsText.textContent = `VocaCDL found ${result.length} active listings.`;
+
+    if(result.length === 0) {
+        const clone = noResults.content.cloneNode(true);
+        mercariContainer.appendChild(clone);
+    }
 
     for(let i = 0; i < result.length; i++) {
         if(result[i].source === "Mercari") {
@@ -131,6 +137,11 @@ function loadEbayCards(result) {
     ebayContainer.innerHTML = '';
     
     ebayTitle.textContent = "ebay.com";
+
+    if(result.length === 0) {
+        const clone = noResults.content.cloneNode(true);
+        ebayContainer.appendChild(clone);
+    }
 
     for(let i = 0; i < result.length; i++) {
         if(result[i].source === "eBay") {

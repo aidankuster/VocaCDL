@@ -20,7 +20,6 @@ async def process_surugaya(data):
             response = await session.get(search_url, headers=headers, timeout=15)
             response.raise_for_status()
     
-
             soup = BeautifulSoup(response.text, "html.parser")
             products = soup.find(id='products')
 
